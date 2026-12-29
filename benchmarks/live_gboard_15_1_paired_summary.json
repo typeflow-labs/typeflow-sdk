@@ -1,0 +1,218 @@
+{
+  "benchmark": "Paired Head-to-Head Evaluation vs Google Gboard 15.1.08.726012951",
+  "device_target": "Pixel 8 (1080x2400, Android 16)",
+  "total_paired_cases": 369,
+  "categories": {
+    "valid_iv": {
+      "n": 50,
+      "gboard_commit_acc_pct": 96.0,
+      "v15_commit_acc_pct": 100.0,
+      "v15_top3_acc_pct": 100.0,
+      "v16_commit_acc_pct": 100.0,
+      "v16_top3_acc_pct": 100.0,
+      "v16_vs_v15_gain_pp": 0.0,
+      "v16_vs_gboard_delta_pp": 4.0,
+      "gboard_fpr_pct": 4.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": []
+    },
+    "typo_1edit_motor_adj": {
+      "n": 35,
+      "gboard_commit_acc_pct": 97.14,
+      "v15_commit_acc_pct": 85.71,
+      "v15_top3_acc_pct": 91.43,
+      "v16_commit_acc_pct": 94.29,
+      "v16_top3_acc_pct": 97.14,
+      "v16_vs_v15_gain_pp": 8.58,
+      "v16_vs_gboard_delta_pp": -2.85,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": [
+        "ctx='заболевания в анамнезе аутоиммунный тиреоидит состояние после' typed='суютотальной' | gold='субтотальной' vs v1.6='суютотальной' (bar=['суютотальной', 'субтильной'])",
+        "ctx='отрицает в г операция на мениске правого' typed='воленного' | gold='коленного' vs v1.6='военного' (bar=['военного', 'коленного', 'уволенного'])"
+      ]
+    },
+    "typo_1edit_phonetic_far": {
+      "n": 39,
+      "gboard_commit_acc_pct": 56.41,
+      "v15_commit_acc_pct": 58.97,
+      "v15_top3_acc_pct": 64.1,
+      "v16_commit_acc_pct": 66.67,
+      "v16_top3_acc_pct": 79.49,
+      "v16_vs_v15_gain_pp": 7.7,
+      "v16_vs_gboard_delta_pp": 10.26,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": [
+        "ctx='защита от одновременного вызова' typed='экспортируемый' | gold='экспортируемых' vs v1.6='экспортируемый' (bar=['экспортируемый', 'экспортируемой', 'экспортируемы'])",
+        "ctx='в случае' typed='инцендентов' | gold='инциндентов' vs v1.6='инцендентов' (bar=['инцендентов', 'инцидентов', 'инцидентом'])",
+        "ctx='вами сила ктулху вашего бога да и' typed='приклонитесь' | gold='преклонитесь' vs v1.6='приклонитесь' (bar=['приклонитесь', 'поклонитесь', 'прикоснитесь'])",
+        "ctx='ее сами ведь уют как говорится всегда' typed='зависил' | gold='зависел' vs v1.6='зависит' (bar=['зависит', 'завысил', 'зависть'])",
+        "ctx='я поначалу для' typed='разрежения' | gold='разряжения' vs v1.6='разрешения' (bar=['разрешения', 'разряжения', 'разрешение'])",
+        "ctx='дорисую свой сюрреалистический бред безумца а потом' typed='преступлю' | gold='приступлю' vs v1.6='преступлю' (bar=['преступлю', 'приступлю', 'переступлю'])",
+        "ctx='мы солдаты не откажемся от выпить и' typed='позакусювать' | gold='позакусывать' vs v1.6='позакусювать' (bar=[])",
+        "ctx='' typed='посветите' | gold='посвятите' vs v1.6='посветите' (bar=['посветите', 'просветите', 'посвятите'])",
+        "ctx='с отравлением может весь театр и игра' typed='срежиссерованы' | gold='срежиссированы' vs v1.6='срежиссерованы' (bar=[])",
+        "ctx='' typed='иставка' | gold='вставка' vs v1.6='ставка' (bar=['ставка', 'поставка', 'истока'])"
+      ]
+    },
+    "typo_1edit_transpose_omit_ins": {
+      "n": 40,
+      "gboard_commit_acc_pct": 72.5,
+      "v15_commit_acc_pct": 67.5,
+      "v15_top3_acc_pct": 80.0,
+      "v16_commit_acc_pct": 82.5,
+      "v16_top3_acc_pct": 87.5,
+      "v16_vs_v15_gain_pp": 15.0,
+      "v16_vs_gboard_delta_pp": 10.0,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": [
+        "ctx='' typed='перенсенные' | gold='перенесенные' vs v1.6='переменные' (bar=['переменные', 'перенесенные', 'пересеченные'])",
+        "ctx='rails прекомпилирует эти файлы в public assets' typed='прекмпилированные' | gold='прекомпилированные' vs v1.6='перекомпилированные' (bar=['перекомпилированные', 'перекомпилированным'])",
+        "ctx='вредные привычки курение менее пачки в день' typed='вболее' | gold='более' vs v1.6='вболее' (bar=['вболее', 'вполне', 'волне'])",
+        "ctx='со слов больного около года назад' typed='диагносциована' | gold='диагносцирована' vs v1.6='диагносциована' (bar=['диагносциована', 'диагностиков', 'диагностикам'])",
+        "ctx='жить кроме моей собаки вот так вот' typed='девачьки' | gold='девачки' vs v1.6='девочки' (bar=['девочки', 'жевачки', 'девчачьи'])",
+        "ctx='наследственность брат' typed='тромбофиллия' | gold='тромбофилия' vs v1.6='тромбофиллия' (bar=['тромбофиллия', 'тромбоцитом', 'тромбоциты'])",
+        "ctx='с версии образа microsd images доступ к' typed='шелу' | gold='шеллу' vs v1.6='делу' (bar=['делу', 'шеллу', 'шел'])"
+      ]
+    },
+    "typo_missing_space": {
+      "n": 28,
+      "gboard_commit_acc_pct": 46.43,
+      "v15_commit_acc_pct": 64.29,
+      "v15_top3_acc_pct": 64.29,
+      "v16_commit_acc_pct": 78.57,
+      "v16_top3_acc_pct": 85.71,
+      "v16_vs_v15_gain_pp": 14.28,
+      "v16_vs_gboard_delta_pp": 32.14,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": [
+        "ctx='а' typed='еслиб' | gold='если б' vs v1.6='если' (bar=['если', 'если б', 'есть'])",
+        "ctx='использоваться в случае если входной параметр слота' typed='неопределен' | gold='не определен' vs v1.6='неопределен' (bar=['неопределен', 'неопределенно', 'неопределенны'])",
+        "ctx='затяжной ремонт или просто' typed='таку' | gold='так у' vs v1.6='так' (bar=['так', 'тачку', 'такую'])",
+        "ctx='перенесенные состояния операции на правой' typed='голенив' | gold='голени в' vs v1.6='голени' (bar=['голени', 'олени', 'голенища'])",
+        "ctx='сд' typed='ябжелудка' | gold='яб желудка' vs v1.6='ябжелудка' (bar=['ябжелудка', 'вешалка', 'another'])",
+        "ctx='причем' typed='этож' | gold='это ж' vs v1.6='этож' (bar=['этож', 'это', 'это ж'])"
+      ]
+    },
+    "typo_real_word_context": {
+      "n": 35,
+      "gboard_commit_acc_pct": 34.29,
+      "v15_commit_acc_pct": 22.86,
+      "v15_top3_acc_pct": 77.14,
+      "v16_commit_acc_pct": 37.14,
+      "v16_top3_acc_pct": 77.14,
+      "v16_vs_v15_gain_pp": 14.28,
+      "v16_vs_gboard_delta_pp": 2.85,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": [
+        "ctx='затем ручейками капли' typed='начинаю' | gold='начинают' vs v1.6='начинаю' (bar=['начинаю', 'начинают', 'начиная'])",
+        "ctx='и положено весь тест шел сплошняком без' typed='знаком' | gold='знаков' vs v1.6='знаком' (bar=['знаком', 'знакома', 'знакомы'])",
+        "ctx='it не вызывает actioninput когда значение' typed='событие' | gold='события' vs v1.6='событие' (bar=['событие', 'события', 'событии'])",
+        "ctx='' typed='хто' | gold='кто' vs v1.6='хто' (bar=['хто', 'это', 'зато'])",
+        "ctx='следующие два примера' typed='коды' | gold='кода' vs v1.6='коды' (bar=['коды', 'кода', 'код'])",
+        "ctx='в отличие от бинарного дерева узлы не' typed='содержать' | gold='содержат' vs v1.6='содержать' (bar=['содержать', 'содержат', 'сдержать'])",
+        "ctx='дополнительные возможности строгий набор полей вычисляемые поля' typed='нормализацией' | gold='нормализация' vs v1.6='нормализацией' (bar=['нормализацией', 'нормализации', 'нормализация'])",
+        "ctx='если вы' typed='ищите' | gold='ищете' vs v1.6='ищите' (bar=['ищите', 'ищете', 'едите'])",
+        "ctx='районе на остановке без денег и телефона' typed='ниче' | gold='ничего' vs v1.6='ниче' (bar=['ниче', 'ничем', 'ничо'])",
+        "ctx='вот сейчас половником' typed='тя' | gold='тебя' vs v1.6='ты' (bar=['ты', 'тя', 'тс'])"
+      ]
+    },
+    "codeswitch_zero_globe": {
+      "n": 16,
+      "gboard_commit_acc_pct": 37.5,
+      "v15_commit_acc_pct": 100.0,
+      "v15_top3_acc_pct": 100.0,
+      "v16_commit_acc_pct": 100.0,
+      "v16_top3_acc_pct": 100.0,
+      "v16_vs_v15_gain_pp": 0.0,
+      "v16_vs_gboard_delta_pp": 62.5,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": []
+    },
+    "valid_ru_slang_it": {
+      "n": 20,
+      "gboard_commit_acc_pct": 70.0,
+      "v15_commit_acc_pct": 100.0,
+      "v15_top3_acc_pct": 100.0,
+      "v16_commit_acc_pct": 100.0,
+      "v16_top3_acc_pct": 100.0,
+      "v16_vs_v15_gain_pp": 0.0,
+      "v16_vs_gboard_delta_pp": 30.0,
+      "gboard_fpr_pct": 30.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": []
+    },
+    "physical_swipe_ru_neuroswipe": {
+      "n": 45,
+      "gboard_commit_acc_pct": 80.0,
+      "v15_commit_acc_pct": 80.0,
+      "v15_top3_acc_pct": 86.67,
+      "v16_commit_acc_pct": 80.0,
+      "v16_top3_acc_pct": 86.67,
+      "v16_vs_v15_gain_pp": 0.0,
+      "v16_vs_gboard_delta_pp": 0.0,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": [
+        "swipe_ru('нега') | gold='нега' vs v1.6='него' (bar=['него', 'неги', 'нес'])",
+        "swipe_ru('ма') | gold='ма' vs v1.6='им' (bar=['им', 'та', 'мы'])",
+        "swipe_ru('остаться') | gold='остаться' vs v1.6='осаться' (bar=['осаться', 'остаться', 'ост'])",
+        "swipe_ru('иметь') | gold='иметь' vs v1.6='мать' (bar=['мать', 'мат', 'тут'])",
+        "swipe_ru('флота') | gold='флота' vs v1.6='фотка' (bar=['фотка', 'фото', 'фотки'])",
+        "swipe_ru('напарница') | gold='напарница' vs v1.6='граница' (bar=['граница', 'нараницая', 'нарния'])",
+        "swipe_ru('сливаю') | gold='сливаю' vs v1.6='сливать' (bar=['сливать', 'сливаю', 'сливают'])",
+        "swipe_ru('до') | gold='до' vs v1.6='да' (bar=['да', 'до', 'за'])",
+        "swipe_ru('запчасти') | gold='запчасти' vs v1.6='запчти' (bar=['запчти', 'запятая', 'зачти'])"
+      ]
+    },
+    "physical_swipe_en_futo": {
+      "n": 45,
+      "gboard_commit_acc_pct": 11.11,
+      "v15_commit_acc_pct": 95.56,
+      "v15_top3_acc_pct": 97.78,
+      "v16_commit_acc_pct": 95.56,
+      "v16_top3_acc_pct": 97.78,
+      "v16_vs_v15_gain_pp": 0.0,
+      "v16_vs_gboard_delta_pp": 84.45,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": [
+        "swipe_en('on', ctx='fox sparrows migrate') | gold='on' vs v1.6='in' (bar=['in', 'on', 'is'])",
+        "swipe_en('our', ctx='he doesnt do') | gold='our' vs v1.6='or' (bar=['or', 'it', 'ir'])"
+      ]
+    },
+    "live_2shot_oov_typo_recovery": {
+      "n": 8,
+      "gboard_commit_acc_pct": 87.5,
+      "v15_commit_acc_pct": 87.5,
+      "v15_top3_acc_pct": 87.5,
+      "v16_commit_acc_pct": 100.0,
+      "v16_top3_acc_pct": 100.0,
+      "v16_vs_v15_gain_pp": 12.5,
+      "v16_vs_gboard_delta_pp": 12.5,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": []
+    },
+    "live_zeroshot_ru_case_inflection": {
+      "n": 8,
+      "gboard_commit_acc_pct": 0.0,
+      "v15_commit_acc_pct": 75.0,
+      "v15_top3_acc_pct": 75.0,
+      "v16_commit_acc_pct": 87.5,
+      "v16_top3_acc_pct": 100.0,
+      "v16_vs_v15_gain_pp": 12.5,
+      "v16_vs_gboard_delta_pp": 87.5,
+      "gboard_fpr_pct": 0.0,
+      "v16_fpr_pct": 0.0,
+      "v16_remaining_misses": [
+        "taught 'омниттт', typed unseen 'омниттра' | gold='омниттта' vs v1.6='монитора' (bar=['монитора', 'омниттта', 'омниттт'])"
+      ]
+    }
+  }
+}

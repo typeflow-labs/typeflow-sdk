@@ -1,0 +1,58 @@
+{
+  "sdk_name": "TypeFlow Core Commercial Engine SDK (libneuralime_core)",
+  "sdk_version": "1.7.0",
+  "abi_version_hex": "0x00010500",
+  "gpl_contamination_bytes": 0,
+  "network_egress_bytes": 0,
+  "software_bill_of_materials": [
+    {
+      "component": "neuralime_core (C99 ABI + C++17 Decoder, Packed CSR Trie, BPE, Motor-TTT, Swipe CTC-TTT, 10-Layer DoRA-Ada TTT, NUP6 Continuity)",
+      "ownership": "100% First-Party Proprietary IP",
+      "license": "Commercial OEM License / Dual-License Ready",
+      "copyleft_risk": "NONE"
+    },
+    {
+      "component": "ONNX Runtime Mobile 1.20.0",
+      "ownership": "Microsoft Corporation",
+      "license": "MIT License",
+      "copyleft_risk": "NONE (Approved by Samsung, Huawei, Honor, Xiaomi, Apple, Enterprise MDM)"
+    },
+    {
+      "component": "HeliBoard Android Reference Demo Shell (NOT included in neuralime_core_sdk)",
+      "ownership": "HeliBoard / AOSP Contributors",
+      "license": "GPL-3.0-only",
+      "status": "STRICTLY EXCLUDED FROM B2B SDK DELIVERABLE"
+    }
+  ],
+  "training_data_due_diligence_tiers": {
+    "tier_a_commercial_ready_now": [
+      {
+        "dataset": "FUTO Swipe Corpus (futo-org/swipe.futo.org)",
+        "license": "CC0-1.0 Public Domain",
+        "commercial_ok": true
+      },
+      {
+        "dataset": "Aalto University ITE Mobile Typing Dataset (Zenodo 12528163)",
+        "license": "CC-BY-4.0",
+        "commercial_ok": true
+      },
+      {
+        "dataset": "OpenAssistant oasst2 Multilingual Dialogues",
+        "license": "Apache-2.0",
+        "commercial_ok": true
+      },
+      {
+        "dataset": "First-Party BiomechanicalThumbSimulator & Morphological Slang Expander",
+        "license": "100% First-Party Proprietary",
+        "commercial_ok": true
+      }
+    ],
+    "tier_b_retrain_swap_before_oem_production_contract": [
+      {
+        "dataset": "Yandex NeuroSwipe (used in research validation & v1.1 swipe pretraining)",
+        "current_license": "CC-BY-NC-SA-4.0",
+        "commercial_remediation": "Swap with 50k crowd-collected first-party RU swipe traces + BiomechanicalThumbSimulator + FUTO CC0 (2-4 GPU hours on A100, ~$2k collection cost)"
+      }
+    ]
+  }
+}
