@@ -1,7 +1,9 @@
 {
-  "sdk_name": "TypeFlow Core Commercial Engine SDK (libneuralime_core)",
-  "sdk_version": "1.7.0",
-  "abi_version_hex": "0x00010500",
+  "sdk_name": "NeuralIME Core Commercial Engine SDK",
+  "version": "1.9.0",
+  "sdk_version": "1.9.0",
+  "abi_version_hex": "0x00010900",
+  "strict_cc0_isolation": "Enforced via NeuralImeConfig.strict_commercial_cc0=1 or NIME_STRICT_CC0=1 (blocks auto-loading sibling NC topo_ae_decoder_v1.bin)",
   "gpl_contamination_bytes": 0,
   "network_egress_bytes": 0,
   "software_bill_of_materials": [
@@ -26,32 +28,21 @@
   ],
   "training_data_due_diligence_tiers": {
     "tier_a_commercial_ready_now": [
-      {
-        "dataset": "FUTO Swipe Corpus (futo-org/swipe.futo.org)",
-        "license": "CC0-1.0 Public Domain",
-        "commercial_ok": true
-      },
-      {
-        "dataset": "Aalto University ITE Mobile Typing Dataset (Zenodo 12528163)",
-        "license": "CC-BY-4.0",
-        "commercial_ok": true
-      },
-      {
-        "dataset": "OpenAssistant oasst2 Multilingual Dialogues",
-        "license": "Apache-2.0",
-        "commercial_ok": true
-      },
-      {
-        "dataset": "First-Party BiomechanicalThumbSimulator & Morphological Slang Expander",
-        "license": "100% First-Party Proprietary",
-        "commercial_ok": true
-      }
+      {"dataset": "FUTO Swipe Corpus (futo-org/swipe.futo.org)", "license": "CC0-1.0 Public Domain", "commercial_ok": true},
+      {"dataset": "Aalto University ITE Mobile Typing Dataset (Zenodo 12528163)", "license": "CC-BY-4.0", "commercial_ok": true},
+      {"dataset": "OpenAssistant oasst2 Multilingual Dialogues", "license": "Apache-2.0", "commercial_ok": true},
+      {"dataset": "First-Party BiomechanicalThumbSimulator & Morphological Slang Expander", "license": "100% First-Party Proprietary", "commercial_ok": true}
     ],
     "tier_b_retrain_swap_before_oem_production_contract": [
       {
         "dataset": "Yandex NeuroSwipe (used in research validation & v1.1 swipe pretraining)",
         "current_license": "CC-BY-NC-SA-4.0",
         "commercial_remediation": "Swap with 50k crowd-collected first-party RU swipe traces + BiomechanicalThumbSimulator + FUTO CC0 (2-4 GPU hours on A100, ~$2k collection cost)"
+      },
+      {
+        "dataset": "Personal NUP5 Seed Capsule (default_user_profile_v5.bin)",
+        "current_license": "Personal Author Corpus",
+        "commercial_remediation": "Omitted in OEM SDK; ship zero-personal cold NUP6 capsule or customer-specific Enterprise MDM glossary"
       }
     ]
   }

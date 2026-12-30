@@ -34,7 +34,7 @@
 extern "C" {
 #endif
 
-#define NEURALIME_ABI_VERSION 0x00010500u /* v1.5.0 */
+#define NEURALIME_ABI_VERSION 0x00010900u /* v1.9.0 */
 #define NEURALIME_MAX_CANDIDATES 8
 #define NEURALIME_MAX_WORD_BYTES 96
 
@@ -93,6 +93,12 @@ typedef struct NeuralImeConfig {
 
     /* Optional persistent NUP6 personal adaptation capsule path (NULL = ephemeral RAM only) */
     const char*    user_capsule_path;
+
+    /* Optional explicit Stage-2 SwipeCurveTopoAE NTA1 weights path (NULL = disabled under strict CC0) */
+    const char*    topo_ae_bin_path;
+
+    /* 1 = strict B2B/OEM CC0 mode: block auto-loading any sibling NC topo_ae_decoder_v1.bin weights */
+    int32_t        strict_commercial_cc0;
 } NeuralImeConfig;
 
 /** Physical key hitbox geometry (pixels or normalized [0..1] coordinates). */
@@ -235,6 +241,35 @@ NEURALIME_API NeuralImeStatus neuralime_get_telemetry_json(
     char* out_json_buf,
     size_t buf_capacity,
     size_t* out_written_len
+);
+
+/* --- Deterministic SSOT Feature Extraction Bridge (100% Train == Inference Bit-Parity) --- */
+#define NEURALIME_TOPO90_DIM 90
+#define NEURALIME_TOPO90_MAX_FRAMES 96
+#define NEURALIME_CURVE_ARC_PTS 28
+
+NEURALIME_API NeuralImeStatus neuralime_extract_swipe_topo90(
+    const char* language_utf8,
+    float keyboard_width,
+    float keyboard_height,
+    const NeuralImeKeyBox* keys, /* Optional: NULL uses canonical default_ru / default_en */
+    int32_t num_keys,
+    const float* trace_x,
+    const float* trace_y,
+    const float* trace_t_ms,     /* Optional: NULL synthesizes 16 ms 60Hz steps */
+    int32_t num_points,
+    float* out_features,         /* Must hold at least max_frames * 90 floats */
+    int32_t max_frames,
+    int32_t* out_num_frames
+);
+
+NEURALIME_API NeuralImeStatus neuralime_extract_curve_tokens_28x8(
+    const float* poly_x,
+    const float* poly_y,
+    int32_t num_points,
+    float* out_tokens_28x8,      /* [28 * 8 = 224] floats */
+    float* out_raw28_xy,         /* Optional: [28 * 2 = 56] floats (x[0..27], y[0..27]) or NULL */
+    float* out_shpd21            /* Optional: [21] SHPD(2) tangent log floats or NULL */
 );
 
 #ifdef __cplusplus

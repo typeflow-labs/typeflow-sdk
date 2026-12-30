@@ -1,0 +1,113 @@
+name: SDK Contract & Compliance CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-c99-contract-and-sbom:
+    name: C99 ABI, OS Adapters & Commercial Compliance Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify pure C99 syntax & pedantic ABI contract (neuralime_sdk.h)
+        run: |
+          gcc --version
+          gcc -std=c99 -Wall -Wextra -Werror -pedantic -x c -fsyntax-only include/neuralime_sdk.h
+
+      - name: Verify Aurora OS / Embedded Linux Qt C++17 adapter
+        run: |
+          g++ --version
+          g++ -std=c++17 -Wall -Wextra -Werror -Iinclude -fsyntax-only adapters/aurora_linux_qt/NeuralImeQtAdapter.hpp
+
+      - name: Verify HarmonyOS NEXT OpenHarmony N-API C++17 adapter
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -Iinclude -Ici/stubs -fsyntax-only adapters/harmonyos_napi/neuralime_ohos_napi.cpp
+
+      - name: Commercial Compliance, ABI Version & Public Firewall Gate
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".")
+          manifest_path = root / "COMMERCIAL_COMPLIANCE_MANIFEST.json"
+          header_path = root / "include" / "neuralime_sdk.h"
+
+          assert manifest_path.is_file(), "Missing COMMERCIAL_COMPLIANCE_MANIFEST.json"
+          assert header_path.is_file(), "Missing include/neuralime_sdk.h"
+
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          version = manifest.get("sdk_version") or manifest.get("version")
+          abi_hex = manifest.get("abi_version_hex", "")
+          gpl_bytes = manifest.get("gpl_contamination_bytes")
+          net_bytes = manifest.get("network_egress_bytes", 0)
+
+          assert version == "1.9.0", f"Expected manifest version '1.9.0', got {version!r}"
+          assert abi_hex.lower() == "0x00010900", f"Expected abi_version_hex '0x00010900', got {abi_hex!r}"
+          assert gpl_bytes == 0, f"Expected gpl_contamination_bytes == 0, got {gpl_bytes!r}"
+          assert net_bytes == 0, f"Expected network_egress_bytes == 0, got {net_bytes!r}"
+
+          header_text = header_path.read_text(encoding="utf-8")
+          m = re.search(r"#define\s+NEURALIME_ABI_VERSION\s+(0x[0-9a-fA-F]+)u?\b", header_text)
+          assert m is not None, "NEURALIME_ABI_VERSION macro not found in include/neuralime_sdk.h"
+          header_abi = int(m.group(1), 16)
+          assert header_abi == int(abi_hex, 16), (
+              f"Header ABI {hex(header_abi)} != manifest ABI {abi_hex}"
+          )
+          for required_sym in (
+              "strict_commercial_cc0",
+              "neuralime_extract_swipe_topo90",
+              "neuralime_extract_curve_tokens_28x8",
+          ):
+              assert required_sym in header_text, f"Missing required v1.9.0 ABI symbol: {required_sym}"
+
+          allowed_hpp = {"adapters/aurora_linux_qt/NeuralImeQtAdapter.hpp"}
+          allowed_cpp = {"adapters/harmonyos_napi/neuralime_ohos_napi.cpp"}
+          forbidden_exts = {".onnx", ".bin", ".nup", ".jks", ".keystore", ".so", ".dll", ".dylib", ".apk"}
+          forbidden_names = {"keystore.properties", ".env", "neuralime_sdk.cpp"}
+
+          violations = []
+          for p in root.rglob("*"):
+              if not p.is_file():
+                  continue
+              rel = p.relative_to(root).as_posix()
+              if rel.startswith(".git/"):
+                  continue
+              if rel.startswith("core/") or rel.startswith("src/"):
+                  violations.append(f"Forbidden internal directory file: {rel}")
+              if p.name in forbidden_names:
+                  violations.append(f"Forbidden filename: {rel}")
+              if p.suffix.lower() in forbidden_exts:
+                  violations.append(f"Forbidden binary/weight extension: {rel}")
+              if p.suffix.lower() == ".hpp" and rel not in allowed_hpp:
+                  violations.append(f"Unexpected .hpp header outside public adapters: {rel}")
+              if p.suffix.lower() == ".cpp" and rel not in allowed_cpp:
+                  violations.append(f"Unexpected .cpp source outside public adapters: {rel}")
+
+          if violations:
+              for v in violations:
+                  print("FIREWALL VIOLATION:", v, file=sys.stderr)
+              sys.exit(1)
+
+          print(
+              f"SDK Contract & Firewall OK: version={version}, ABI={hex(header_abi)}, "
+              f"GPL={gpl_bytes}B, proprietary_leaks=0"
+          )
+          PY
