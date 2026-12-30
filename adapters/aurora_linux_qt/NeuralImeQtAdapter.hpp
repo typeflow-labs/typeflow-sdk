@@ -2,7 +2,9 @@
 // Aurora OS (ОС Аврора 5.x) / Red OS M / Maliit-Qt5/Qt6 InputMethod Wrapper for Corporate MDM Devices.
 // 100% Air-Gapped On-Device Inference & Domain Adaptation (0 network sockets).
 
-#pragma once
+#ifndef NEURALIME_QT_ADAPTER_HPP_
+#define NEURALIME_QT_ADAPTER_HPP_
+
 #include "../../include/neuralime_sdk.h"
 #include <string>
 #include <vector>
@@ -88,3 +90,5 @@ private:
 };
 
 }  // namespace neuralime_qt
+
+#endif  // NEURALIME_QT_ADAPTER_HPP_
